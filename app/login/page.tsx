@@ -24,8 +24,9 @@ export default function LoginPage() {
     }
     // already logged in (e.g. the auth cookie had expired): the cookie is refreshed on load, so go straight back.
     // getUser asks the server, like middleware does, so a rejected session can't bounce us back here in a loop
+    // a guest account from the free period doesn't count: middleware sends guests here, so bouncing them back would loop
     supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) window.location.replace(nextPath())
+      if (user && !user.is_anonymous) window.location.replace(nextPath())
     })
   }, [])
 

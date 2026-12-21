@@ -61,16 +61,23 @@ export default function SignupPage() {
     const internalEmail = `${username.toLowerCase().trim()}@atlas.com`;
 
     try {
-      const { data, error: authError } = await supabase.auth.signUp({
-        email: internalEmail,
-        password,
-      })
+      // a guest from the free period becomes the real account, so their study streak carries over
+      // (email confirmation is off for this project, so the new email applies at once)
+      const { data: { session: current } } = await supabase.auth.getSession()
+      const { data, error: authError } = current?.user.is_anonymous
+        ? await supabase.auth.updateUser({ email: internalEmail })
+            .then((r) => (r.error ? r : supabase.auth.updateUser({ password })))
+            .then(async (r) => ({ data: { session: (await supabase.auth.getSession()).data.session }, error: r.error }))
+        : await supabase.auth.signUp({
+            email: internalEmail,
+            password,
+          })
 
       if (authError) {
         const msg = authError.message.toLowerCase();
         if (msg.includes("rate limit")) {
           setError("Too many sign-up attempts. Please wait a few minutes and try again.")
-        } else if (msg.includes("already registered")) {
+        } else if (msg.includes("already registered") || msg.includes("already been registered")) {
           setError("This account name is already taken. Please choose another or sign in.")
         } else {
           setError(authError.message)
