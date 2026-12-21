@@ -74,12 +74,14 @@ export const subjects: Subject[] = [
       {
         id: 9,
         title: "Shoulder joint_9e5186719eea03a9b64eaab71114339e.pdf",
-        cleanTitle: "The Shoulder Joint",
+        cleanTitle: "The Shoulder Joint (Applied Anatomy Notes)",
         type: "note",
         discipline: "Anatomy",
-        topic: "Shoulder",
-        summary: "Comprehensive notes on shoulder anatomy.",
-        file_url: storageUrl("Shoulder joint_9e5186719eea03a9b64eaab71114339e.pdf")
+        topic: "Shoulder Joint (Applied Anatomy)",
+        summary: "Capsule, ligaments, bursae, stability and rotator cuff, movements, AC and SC joints, plus applied questions on dislocation, painful arc, frozen shoulder and clavicle fractures.",
+        file_url: storageUrl("Shoulder joint_9e5186719eea03a9b64eaab71114339e.pdf"),
+        bilingual_url: "/bilingual/Shoulder_Joint_Applied_Anatomy_Notes_Bilingual.pdf",
+        summary_url: "/summary/shoulder-joint-applied"
       },
       {
         id: 12,
@@ -600,22 +602,26 @@ export const subjects: Subject[] = [
       {
         id: 10,
         title: "lab1 - 2026.pdf",
-        cleanTitle: "MSK Lab 1",
+        cleanTitle: "MSK Lab 1 - Bones & Muscles of the Shoulder Region",
         type: "lab",
         discipline: "Labs",
-        topic: "Lab",
-        summary: "Practical session for the first week.",
-        file_url: storageUrl("lab1 - 2026.pdf")
+        topic: "Shoulder Region Lab",
+        summary: "Scapula, clavicle and humerus landmarks, pectoral and scapular muscles, winged scapula, the quadrangular and triangular spaces and the posterior cord.",
+        file_url: storageUrl("lab1 - 2026.pdf"),
+        bilingual_url: "/bilingual/MSK_Lab1_Shoulder_Region_Bilingual.pdf",
+        summary_url: "/summary/msk-lab1-shoulder"
       },
       {
         id: 11,
         title: "skill lab unit 3 week 1 (2) warith.pdf",
-        cleanTitle: "Skill Lab - Week 1",
+        cleanTitle: "Skill Lab - Week 1 (MSK History & Neuro Exam)",
         type: "lab",
         discipline: "Labs",
-        topic: "Lab",
-        summary: "Practical skill development for unit 3.",
-        file_url: storageUrl("skill lab unit 3 week 1 (2) warith.pdf")
+        topic: "MSK History & Upper Limb Neuro Exam",
+        summary: "MSK history with SOCRATES, mechanical vs inflammatory pain, look-feel-move principles, and upper limb tone, power, reflexes and sensation.",
+        file_url: storageUrl("skill lab unit 3 week 1 (2) warith.pdf"),
+        bilingual_url: "/bilingual/Skill_Lab_Unit3_Week1_History_and_Neuro_Exam_Bilingual.pdf",
+        summary_url: "/summary/skill-lab-week1"
       },
       {
         id: 23,
