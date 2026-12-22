@@ -1,111 +1,84 @@
 # Medical Study Atlas
 
-A TypeScript + Next.js web application for managing medical research studies and documentation.
+A lecture library for medical students at **Al-Warith** (default) and **Al-Ameed** (2nd and 3rd stage) colleges of medicine. Each lecture has its original PDF plus study material: an Exam Night Review summary, an English/Arabic bilingual PDF, flashcards and a multiple-choice exam. It also includes a 3D body explorer.
+
+Live site: [medical-study-atlas.vercel.app](https://medical-study-atlas.vercel.app)
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14, React 18, TypeScript
-- **Styling:** Tailwind CSS, CSS
-- **Backend:** Supabase
-- **UI Components:** Lucide React
-- **Deployment:** Vercel
+- **Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS
+- **3D:** three.js with React Three Fiber and drei
+- **Backend:** Supabase (Auth, Postgres, private Storage bucket)
+- **Markdown:** marked (summaries are rendered at build time)
+- **Deployment:** Vercel (with Vercel Analytics and Speed Insights)
 
 ## Getting Started
 
-### Prerequisites
+Requires Node.js 20 or later and pnpm (a `pnpm-lock.yaml` is committed).
 
-- Node.js 18 or higher
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/hakery56-lgtm/-medical-study-atlas.git
 cd -medical-study-atlas
+pnpm install
+cp .env.example .env.local   # then fill in the values
+pnpm dev
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+Open [http://localhost:3000](http://localhost:3000).
 
-3. Set up environment variables:
-```bash
-cp .env.example .env.local
-```
+### Scripts
 
-4. Start the development server:
-```bash
-npm run dev
-```
+- `pnpm dev` starts the development server
+- `pnpm build` builds for production
+- `pnpm start` runs the production build
+- `pnpm lint` runs ESLint
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
-
-## Available Scripts
-
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-
-## Environment Variables
-
-Create a `.env.local` file based on `.env.example`:
+### Environment Variables
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key   # server only: signs file URLs and redeems access codes
 ```
-
-Get these values from your Supabase project settings.
 
 ## Project Structure
 
 ```
-├── app/                    # Next.js app directory
-├── lib/                    # Utility functions and helpers
-├── public/                 # Static assets
-├── components/             # React components
-├── next.config.js          # Next.js configuration
-├── tsconfig.json           # TypeScript configuration
-├── tailwind.config.js      # Tailwind CSS configuration
-└── package.json            # Project dependencies
+├── app/                 # Next.js App Router pages and API routes
+│   ├── api/file/        # hands out short-lived signed URLs for files in the private bucket
+│   ├── summary/[id]/    # renders content/summaries/<id>.md
+│   ├── anatomy/         # 3D body explorer
+│   └── login, signup, redeem, terms, cookies, view
+├── components/          # UI (lecture list and detail, PDF viewer, quiz and flashcard modals, …)
+├── content/summaries/   # one Markdown Exam Night Review per lecture
+├── data/
+│   ├── subjects.ts      # every unit and lecture (title, topic, file, bilingual and summary links)
+│   ├── flashcards.ts    # flashcard decks keyed by lecture topic
+│   └── quizzes.ts       # exam questions keyed by lecture topic
+├── lib/                 # Supabase clients, free-access switch and helpers
+├── public/
+│   ├── lectures/        # lecture PDFs committed to the repo
+│   └── bilingual/       # EN/AR bilingual PDFs
+├── scripts/             # anatomy model tooling
+├── supabase/migrations/ # database schema
+└── middleware.ts        # login and access-code gate
 ```
 
-## Features
+## Adding Lectures
 
-- Medical study documentation and management
-- Research study tracking
-- Data organization and retrieval
-- Responsive design with Tailwind CSS
+Content is added in numbered batches (one `feat/batchNN` branch and pull request each). For each lecture:
 
-## Deployment
+1. Upload the original PDF to the private `resources` bucket (link it with `storageUrl()`), or commit it to `public/lectures/` (link it with `lectureUrl()`).
+2. Add an entry to `data/subjects.ts` with a unique `topic`.
+3. Add the summary as `content/summaries/<slug>.md` and set `summary_url: "/summary/<slug>"`.
+4. Add the bilingual PDF to `public/bilingual/` and set `bilingual_url`.
+5. Add a flashcard deck to `data/flashcards.ts` and exam questions to `data/quizzes.ts` under the same `topic` key.
 
-The application is deployed on [Vercel](https://medical-study-atlas.vercel.app).
+## Access
 
-To deploy your own version:
-
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy with a single click
-
-## Development
-
-- Follow TypeScript strict mode best practices
-- Use Tailwind CSS for styling
-- Component-based architecture
-- Keep functions in `/lib` directory
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+Students create an account and redeem a one-time access code for 30 days of access; see [AUTH_DOCS.md](AUTH_DOCS.md). Login is switched off for everyone until 1 January 2027, midnight Baghdad time (`lib/free-access.ts`), after which the gate turns back on by itself.
 
 ## License
 
 This project is licensed under the MIT License.
-
-## Support
-
-For issues or questions, please create an issue in the repository.
